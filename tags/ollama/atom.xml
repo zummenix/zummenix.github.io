@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title> - ollama</title>
+    <link rel="self" type="application/atom+xml" href="https://zummenix.github.io/tags/ollama/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://zummenix.github.io"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-12-12T00:00:00+00:00</updated>
+    <id>https://zummenix.github.io/tags/ollama/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Running local LLMs on a 64GB M1 Max</title>
+        <published>2026-12-12T00:00:00+00:00</published>
+        <updated>2026-12-12T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://zummenix.github.io/posts/2026/local-llms/"/>
+        <id>https://zummenix.github.io/posts/2026/local-llms/</id>
+        
+        <content type="html" xml:base="https://zummenix.github.io/posts/2026/local-llms/">&lt;p&gt;I have a MacBook Pro M1 Max with 64GB of unified memory. Though it&#39;s relatively
+old these days, it can still run LLMs up to ~50B parameters with decent results.
+If you&#39;re on similar hardware, the model picks, speeds, and settings below
+should apply to your machine too.&lt;/p&gt;
+&lt;p&gt;My interest in local LLMs goes back to 2023–2024. I tried Llama 2 7B, if I
+remember correctly. It was slow, and the results were weak. The model would
+always get stuck in a loop after a couple of turns. So I set the idea of using
+local LLMs aside until recently.&lt;/p&gt;
+&lt;p&gt;In autumn 2026, inspired by many people online who seemed to be using
+local LLMs successfully, I decided to try them myself — installing
+&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://ollama.com&quot;&gt;Ollama&lt;/a&gt; and pulling a couple of models that were recent at
+the time. One was MiMo-v2.6 9B and the other was Qwen 3.8 27B. MiMo
+gave me hope that local inference could be relatively fast, and Qwen proved that
+my old assumptions about the capabilities of local LLMs were wrong.&lt;/p&gt;
+&lt;p&gt;Shortly after, I found drawbacks with both models. MiMo sometimes got stuck in
+reasoning loops, and Qwen was very slow, heavy on thinking. Along the way, I&#39;ve
+tried smaller quantizations of these models, plus other models such as Gemma 4
+26B, Flint, and Nemotron 3.5 Lightning 30B. But eventually I stuck with Qwen 3.8
+27B for my local coding tasks. The rest were simply no match for Qwen.&lt;/p&gt;
+&lt;p&gt;While I waited for Qwen 4, Inkling 2 Mini came out. The model is impressive: it
+has a new looped transformers architecture, runs faster than Qwen 3.8, and is
+presumably just as capable. It also has a 1M-token context window (all the previous
+models I&#39;ve tried have a 256K context window). I had been running Inkling almost
+exclusively until Alibaba released its new Qwen 4 35B MoE model. It is my new
+favorite. It runs around 40–45 tok/s; its thinking traces seem shorter than with
+my old Qwen 3.8 27B setup.&lt;/p&gt;
+&lt;p&gt;Here&#39;s a speed comparison of these models on my machine (Ollama 0.40.21):&lt;/p&gt;
+&lt;div class=&quot;bar-chart&quot;&gt;
+&lt;svg viewBox=&quot;0 0 640 158&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; role=&quot;img&quot; aria-label=&quot;Horizontal bar chart: qwen3.8:27b-mxfp8 20–25 tok/s; inkling-2-mini:26b-a5b-nvfp4 30–35 tok/s; qwen4:35b-a3b-nvfp4 40–45 tok/s&quot;&gt;
+&lt;defs&gt;
+&lt;linearGradient id=&quot;bar-sheen&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;0&quot;&gt;
+&lt;stop offset=&quot;0&quot; stop-color=&quot;#ffffff&quot; stop-opacity=&quot;0.56&quot; /&gt;
+&lt;stop offset=&quot;0.55&quot; stop-color=&quot;#ffffff&quot; stop-opacity=&quot;0.12&quot; /&gt;
+&lt;stop offset=&quot;1&quot; stop-color=&quot;#000000&quot; stop-opacity=&quot;0.02&quot; /&gt;
+&lt;/linearGradient&gt;
+&lt;/defs&gt;
+&lt;line class=&quot;grid&quot; x1=&quot;4.0&quot; y1=&quot;6&quot; x2=&quot;4.0&quot; y2=&quot;134&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;0.10&quot; /&gt;
+&lt;text class=&quot;tick&quot; x=&quot;4.0&quot; y=&quot;150&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; fill=&quot;currentColor&quot; fill-opacity=&quot;0.7&quot;&gt;0&lt;/text&gt;
+&lt;line class=&quot;grid&quot; x1=&quot;120.0&quot; y1=&quot;6&quot; x2=&quot;120.0&quot; y2=&quot;134&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;0.10&quot; /&gt;
+&lt;text class=&quot;tick&quot; x=&quot;120.0&quot; y=&quot;150&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; fill=&quot;currentColor&quot; fill-opacity=&quot;0.7&quot;&gt;10&lt;/text&gt;
+&lt;line class=&quot;grid&quot; x1=&quot;236.0&quot; y1=&quot;6&quot; x2=&quot;236.0&quot; y2=&quot;134&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;0.10&quot; /&gt;
+&lt;text class=&quot;tick&quot; x=&quot;236.0&quot; y=&quot;150&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; fill=&quot;currentColor&quot; fill-opacity=&quot;0.7&quot;&gt;20&lt;/text&gt;
+&lt;line class=&quot;grid&quot; x1=&quot;352.0&quot; y1=&quot;6&quot; x2=&quot;352.0&quot; y2=&quot;134&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;0.10&quot; /&gt;
+&lt;text class=&quot;tick&quot; x=&quot;352.0&quot; y=&quot;150&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; fill=&quot;currentColor&quot; fill-opacity=&quot;0.7&quot;&gt;30&lt;/text&gt;
+&lt;line class=&quot;grid&quot; x1=&quot;468.0&quot; y1=&quot;6&quot; x2=&quot;468.0&quot; y2=&quot;134&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;0.10&quot; /&gt;
+&lt;text class=&quot;tick&quot; x=&quot;468.0&quot; y=&quot;150&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; fill=&quot;currentColor&quot; fill-opacity=&quot;0.7&quot;&gt;40&lt;/text&gt;
+&lt;line class=&quot;grid&quot; x1=&quot;584.0&quot; y1=&quot;6&quot; x2=&quot;584.0&quot; y2=&quot;134&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;0.10&quot; /&gt;
+&lt;text class=&quot;tick&quot; x=&quot;584.0&quot; y=&quot;150&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; fill=&quot;currentColor&quot; fill-opacity=&quot;0.7&quot;&gt;50&lt;/text&gt;
+&lt;line class=&quot;axis&quot; x1=&quot;4&quot; y1=&quot;134&quot; x2=&quot;584&quot; y2=&quot;134&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;0.35&quot; /&gt;
+&lt;text class=&quot;unit&quot; x=&quot;596&quot; y=&quot;150&quot; text-anchor=&quot;start&quot; font-size=&quot;11&quot; fill=&quot;currentColor&quot; fill-opacity=&quot;0.7&quot;&gt;tok/s&lt;/text&gt;
+&lt;g class=&quot;bar-row&quot;&gt;
+&lt;title&gt;qwen3.8:27b-mxfp8 — 20–25 tok/s&lt;/title&gt;
+&lt;path class=&quot;bar&quot; d=&quot;M4 23.0 H289.0 Q294.0 23.0 294.0 28.0 V40.0 Q294.0 45.0 289.0 45.0 H4 Z&quot; fill=&quot;#8B94F4&quot; /&gt;
+&lt;path class=&quot;bar&quot; d=&quot;M4 23.0 H289.0 Q294.0 23.0 294.0 28.0 V40.0 Q294.0 45.0 289.0 45.0 H4 Z&quot; fill=&quot;url(#bar-sheen)&quot; /&gt;
+&lt;text class=&quot;bar-value&quot; x=&quot;302.0&quot; y=&quot;38.0&quot; font-size=&quot;12&quot; fill=&quot;currentColor&quot; fill-opacity=&quot;0.9&quot;&gt;20–25&lt;/text&gt;
+&lt;/g&gt;
+&lt;g class=&quot;bar-row&quot;&gt;
+&lt;title&gt;inkling-2-mini:26b-a5b-nvfp4 — 30–35 tok/s&lt;/title&gt;
+&lt;path class=&quot;bar&quot; d=&quot;M4 63.0 H405.0 Q410.0 63.0 410.0 68.0 V80.0 Q410.0 85.0 405.0 85.0 H4 Z&quot; fill=&quot;#aaaaaa&quot; /&gt;
+&lt;path class=&quot;bar&quot; d=&quot;M4 63.0 H405.0 Q410.0 63.0 410.0 68.0 V80.0 Q410.0 85.0 405.0 85.0 H4 Z&quot; fill=&quot;url(#bar-sheen)&quot; /&gt;
+&lt;text class=&quot;bar-value&quot; x=&quot;418.0&quot; y=&quot;78.0&quot; font-size=&quot;12&quot; fill=&quot;currentColor&quot; fill-opacity=&quot;0.9&quot;&gt;30–35&lt;/text&gt;
+&lt;/g&gt;
+&lt;g class=&quot;bar-row&quot;&gt;
+&lt;title&gt;qwen4:35b-a3b-nvfp4 — 40–45 tok/s&lt;/title&gt;
+&lt;path class=&quot;bar&quot; d=&quot;M4 103.0 H521.0 Q526.0 103.0 526.0 108.0 V120.0 Q526.0 125.0 521.0 125.0 H4 Z&quot; fill=&quot;#3d4ded&quot; /&gt;
+&lt;path class=&quot;bar&quot; d=&quot;M4 103.0 H521.0 Q526.0 103.0 526.0 108.0 V120.0 Q526.0 125.0 521.0 125.0 H4 Z&quot; fill=&quot;url(#bar-sheen)&quot; /&gt;
+&lt;text class=&quot;bar-value&quot; x=&quot;534.0&quot; y=&quot;118.0&quot; font-size=&quot;12&quot; fill=&quot;currentColor&quot; fill-opacity=&quot;0.9&quot;&gt;40–45&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;div class=&quot;bar-chart-legend&quot;&gt;
+&lt;span class=&quot;bar-chart-legend-item&quot;&gt;&lt;span class=&quot;bar-chart-swatch&quot; style=&quot;background-color: #8B94F4; background-image: linear-gradient(to right, rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.12))&quot;&gt;&lt;/span&gt;qwen3.8:27b-mxfp8&lt;/span&gt;
+&lt;span class=&quot;bar-chart-legend-item&quot;&gt;&lt;span class=&quot;bar-chart-swatch&quot; style=&quot;background-color: #aaaaaa; background-image: linear-gradient(to right, rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.12))&quot;&gt;&lt;/span&gt;inkling-2-mini:26b-a5b-nvfp4&lt;/span&gt;
+&lt;span class=&quot;bar-chart-legend-item&quot;&gt;&lt;span class=&quot;bar-chart-swatch&quot; style=&quot;background-color: #3d4ded; background-image: linear-gradient(to right, rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.12))&quot;&gt;&lt;/span&gt;qwen4:35b-a3b-nvfp4&lt;/span&gt;
+&lt;/div&gt;
+&lt;p class=&quot;bar-chart-note&quot;&gt;These are my own numbers, not a comprehensive benchmark. Speed may degrade with more context.&lt;/p&gt;
+&lt;/div&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Seems like there were some optimizations in Ollama and the internal MLX
+runner, because when I had been running Qwen 3.8 27B on older versions of
+Ollama, the speeds were around 9–15 tok/s.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
+&lt;p&gt;If you&#39;re not yet familiar with model naming conventions, here is how to read
+them: &lt;code&gt;qwen3.8:27b-mxfp8&lt;/code&gt; — a 27B-parameter dense model, quantized to 8-bit.
+&lt;code&gt;qwen4:35b-a3b-nvfp4&lt;/code&gt; — a 35B-parameter model with 3B parameters active per
+token (MoE), quantized to 4-bit.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Two things worth mentioning at the end: coding harnesses need longer timeouts,
+otherwise they will fail on long API calls to Ollama (for example during
+compaction). Ollama itself needs tweaking of &lt;code&gt;OLLAMA_KEEP_ALIVE&lt;/code&gt;. By default, it
+unloads a model and its KV cache after 5 minutes of inactivity, so every pause
+in a long session costs a full reload. Here&#39;s how I run it now.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;export&lt;/span&gt;&lt;span&gt; OLLAMA_FLASH_ATTENTION&lt;/span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;=&lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;export&lt;/span&gt;&lt;span&gt; OLLAMA_KV_CACHE_TYPE&lt;/span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;=&lt;/span&gt;&lt;span&gt;q8_0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;export&lt;/span&gt;&lt;span&gt; OLLAMA_KEEP_ALIVE&lt;/span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;=&lt;/span&gt;&lt;span&gt;3h0s&lt;/span&gt;&lt;span style=&quot;color: #616E88;&quot;&gt;         # keep the model loaded for 3h&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;export&lt;/span&gt;&lt;span&gt; OLLAMA_MAX_LOADED_MODELS&lt;/span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;=&lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;1&lt;/span&gt;&lt;span style=&quot;color: #616E88;&quot;&gt;     # one model at a time&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;export&lt;/span&gt;&lt;span&gt; OLLAMA_NUM_PARALLEL&lt;/span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;=&lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;2&lt;/span&gt;&lt;span style=&quot;color: #616E88;&quot;&gt;          # max 2 requests in parallel&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;export&lt;/span&gt;&lt;span&gt; OLLAMA_DEBUG&lt;/span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;=&lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;ollama&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt; serve&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Life hack: I run &lt;code&gt;ollama serve&lt;/code&gt; via the built-in &lt;code&gt;caffeinate(8)&lt;/code&gt;, which
+prevents the Mac from sleeping when idle — &lt;code&gt;caffeinate -i ollama serve&lt;/code&gt; (the Mac
+still sleeps when the lid closes).&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;I&#39;m glad I bought a MacBook with a top-tier configuration back in 2021, and it&#39;s
+still relevant today. The fact that many companies release such capable models
+in open source for free also makes me very happy, big respect for them.&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>
